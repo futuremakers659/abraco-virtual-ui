@@ -1,122 +1,100 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
 function App() {
-  const [count, setCount] = useState(0)
+  // Função que abre links em nova aba
+  function abrirLink(url) {
+    window.open(url, '_blank');
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <div style={{ 
+      fontFamily: 'Arial, sans-serif', 
+      textAlign: 'center', 
+      padding: '40px 20px',
+      maxWidth: '600px',
+      margin: '0 auto'
+    }}>
+      {/* Título */}
+      <h1 style={{ 
+        fontSize: '2.5rem', 
+        color: '#2c3e50', 
+        marginBottom: '20px' 
+      }}>
+        🤗 Abraço Virtual
+      </h1>
+      
+      {/* Subtítulo */}
+      <p style={{ 
+        fontSize: '1.2rem', 
+        color: '#555', 
+        marginBottom: '30px' 
+      }}>
+        Encontre apoio emocional e tratamento para dependência química
+      </p>
+
+      {/* Seção de botões */}
+      <div>
+        <h2 style={{ fontSize: '1.5rem', color: '#34495e', marginBottom: '20px' }}>
+          Grupos de Apoio
+        </h2>
+        
+        {/* Botão AA */}
         <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={() => abrirLink('https://www.aa.org.br/')}
+          style={{
+            display: 'block',
+            width: '100%',
+            padding: '15px',
+            margin: '10px 0',
+            fontSize: '1.2rem',
+            backgroundColor: '#3498db',
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            cursor: 'pointer'
+          }}
         >
-          Count is {count}
+          Alcoólicos Anônimos (AA)
         </button>
-      </section>
 
-      <div className="ticks"></div>
+        {/* Botão NA */}
+        <button
+          onClick={() => abrirLink('https://www.na.org.br/')}
+          style={{
+            display: 'block',
+            width: '100%',
+            padding: '15px',
+            margin: '10px 0',
+            fontSize: '1.2rem',
+            backgroundColor: '#2ecc71',
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            cursor: 'pointer'
+          }}
+        >
+          Narcóticos Anônimos (NA)
+        </button>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* Botão CVV */}
+        <button
+          onClick={() => abrirLink('https://www.cvv.org.br/')}
+          style={{
+            display: 'block',
+            width: '100%',
+            padding: '15px',
+            margin: '10px 0',
+            fontSize: '1.2rem',
+            backgroundColor: '#e74c3c',
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            cursor: 'pointer'
+          }}
+        >
+          Centro de Valorização da Vida (CVV)
+        </button>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
